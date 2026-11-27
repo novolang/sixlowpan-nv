@@ -5,6 +5,12 @@ All notable changes to sixlowpan-nv are recorded here. The format is
 package follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 with the pre-1.0 rule that a breaking change bumps the MINOR number.
 
+## 0.1.1
+
+### Changed
+
+- The README program drops the `Result` of each `push` with `let _ =` and a comment that says why: the 50 bytes of the datagram fit the buffer.  The names that no line read are gone.  No signature of the package changed.
+
 ## 0.1.0
 
 The first release.

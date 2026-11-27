@@ -52,8 +52,9 @@ use lowiphc
 // The IPv6 and UDP headers of a datagram from fe80::ff:fe00:1 to
 // fe80::ff:fe00:2, hop limit 64, UDP ports 5683 and 5684, two payload bytes.
 fn build(var d: Vec[u8; 1280])
+    // The 50 bytes fit the 1280 the buffer holds.
     for b in [0x60, 0x00, 0x00, 0x00, 0x00, 0x0a, 0x11, 0x40]
-        let _a = d.push(b as u8)
+        let _ = d.push(b as u8)
     for k in 0..2
         for i in 0..16
             var b = 0
@@ -67,9 +68,9 @@ fn build(var d: Vec[u8; 1280])
                 b = 0xFE
             else if i == 15
                 b = k + 1
-            let _b = d.push(b as u8)
+            let _ = d.push(b as u8)
     for b in [0x16, 0x33, 0x16, 0x34, 0x00, 0x0a, 0x12, 0x34, 0x41, 0x42]
-        let _c = d.push(b as u8)
+        let _ = d.push(b as u8)
 
 fn main() [io]
     var d: Vec[u8; 1280] = Vec.new()
