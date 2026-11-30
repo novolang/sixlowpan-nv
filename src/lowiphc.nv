@@ -176,13 +176,13 @@ fn ip6_at(var d: Datagram, at: Int) -> Ip6
 @tier(embedded)
 @no_alloc
 fn be32(var d: Datagram, at: Int) -> Int
-    (d[at] as Int << 24) | (d[at + 1] as Int << 16) | (d[at + 2] as Int << 8) | d[at + 3] as Int
+    bytes.read_u32_be(d, at)
 
 // The big-endian 16-bit word at `at` in a datagram.
 @tier(embedded)
 @no_alloc
 fn be16(var d: Datagram, at: Int) -> Int
-    (d[at] as Int << 8) | d[at + 1] as Int
+    bytes.read_u16_be(d, at)
 
 // ── Choosing an address mode ─────────────────────────────────────────
 

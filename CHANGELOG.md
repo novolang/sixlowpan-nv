@@ -5,6 +5,13 @@ All notable changes to sixlowpan-nv are recorded here. The format is
 package follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 with the pre-1.0 rule that a breaking change bumps the MINOR number.
 
+## 0.1.2 - 2026-11-30
+
+### Changed
+
+- `lowiphc.be32` and `lowiphc.be16` read the word with `bytes.read_u32_be` and `bytes.read_u16_be` in place of the shifts.  No signature or answer of the package changed.
+- The toolchain floor is 0.26.7, the release whose `bytes.read_*` calls over a device buffer link the shared reader of each width.
+
 ## 0.1.1
 
 ### Changed
